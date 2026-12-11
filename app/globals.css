@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-hind), "Segoe UI", system-ui, sans-serif;
+  --color-brand: #e05f00;
+  --color-brand-dark: #ad4707;
+  --color-peach: #fdeee2;
+  --color-zebra: #f2f3f5;
+  --color-slate-ink: #263238;
+}
+
+html, body { background: #f4f5f7; color: #1f2933; }
+
+/* ---------- Form controls ----------
+   In the components layer so utility classes (pl-9, w-44, px-2...) can override them. */
+@layer components {
+  .field-label { @apply mb-1 block text-xs font-medium text-slate-600; }
+  .input {
+    @apply w-full rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none transition;
+    @apply focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20;
+  }
+  .input:disabled, .input[readonly] { @apply cursor-not-allowed bg-slate-100 text-slate-600; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50;
+  }
+  .btn-primary { @apply border-brand bg-brand text-white hover:bg-brand-dark; }
+  .btn-danger { @apply text-red-600 hover:bg-red-50; }
+  .card { @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm; }
+}
+
+/* ---------- Rich text editor ---------- */
+.rte .ProseMirror { @apply min-h-24 px-3 py-2 text-sm leading-relaxed outline-none; }
+.rte .ProseMirror p { margin: 0.25rem 0; }
+.rte .ProseMirror ul { list-style: disc; padding-left: 1.25rem; }
+.rte .ProseMirror ol { list-style: decimal; padding-left: 1.25rem; }
+.rte .ProseMirror li p { margin: 0.15rem 0; }
+.rte .ProseMirror strong { color: #ad4707; }
+.rte .ProseMirror li > p > strong:first-child { display: inline-block; min-width: 8.5rem; color: #263238; }
+
+/* ---------- Quotation document (screen + print) ---------- */
+.doc-scroll { background: #e5e7eb; }
+.q-page {
+  width: 210mm;
+  height: 297mm;
+  background: #fff;
+  color: #263238;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10mm 16mm 8mm;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+  font-family: var(--font-hind), "Segoe UI", sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  overflow: hidden;
+}
+.q-header { display: flex; align-items: center; justify-content: center; gap: 5mm; padding-bottom: 4mm; }
+.q-header img { width: 21mm; height: 21mm; object-fit: contain; }
+.q-header h1 { font-size: 19pt; font-weight: 700; line-height: 1.1; margin: 0; }
+.q-header h1 span { color: var(--color-brand); }
+.q-header p { margin: 1mm 0 0; color: var(--color-brand); font-weight: 700; font-size: 7.5pt; letter-spacing: 0.02em; }
+.q-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.q-footer { text-align: center; font-size: 7.5pt; font-weight: 600; padding-top: 3mm; line-height: 1.5; }
+.q-footer .q-contacts { color: var(--color-brand); font-weight: 500; }
+.q-footer .q-pageno { position: absolute; right: 16mm; bottom: 8mm; font-weight: 500; color: #263238; }
+
+.q-infobar { display: grid; grid-template-columns: 1fr auto auto; gap: 8mm; background: var(--color-zebra); padding: 2.5mm 3mm; font-weight: 700; font-size: 10pt; }
+.q-meta { margin-top: 2.5mm; display: grid; grid-template-columns: auto 1fr; gap: 1mm 4mm; font-size: 9pt; }
+.q-meta b { font-weight: 700; }
+.q-title { font-size: 14pt; font-weight: 700; margin: 3mm 0 1.5mm; }
+.q-letter p { margin: 0 0 1mm; }
+
+.q-band { background: var(--color-brand-dark); color: #fff; font-weight: 700; padding: 1.8mm 3mm; font-size: 10pt; margin-top: 3mm; }
+.q-table { width: 100%; border-collapse: collapse; }
+.q-table th { background: var(--color-peach); text-align: left; padding: 1.8mm 3mm; font-weight: 700; }
+.q-table td { padding: 1.5mm 3mm; vertical-align: top; }
+.q-table tbody tr:nth-child(even) td { background: var(--color-zebra); }
+.q-table .num { text-align: right; white-space: nowrap; }
+.q-table .ctr { text-align: center; white-space: nowrap; }
+.q-total-row td { font-weight: 700; font-size: 10pt; background: #fff !important; }
+.q-final-row td { font-weight: 700; font-size: 10.5pt; background: var(--color-peach) !important; }
+.q-words { font-size: 8.5pt; font-style: italic; padding: 1mm 3mm 0; }
+
+.q-terms { font-size: 8.5pt; }
+.q-terms td:first-child { width: 48mm; font-weight: 700; }
+.q-terms-free { padding: 2mm 3mm; background: var(--color-zebra); font-size: 8.5pt; }
+.q-terms-free ul, .q-terms-free ol { padding-left: 5mm; list-style: disc; }
+.q-terms-free p { margin: 0 0 1mm; }
+
+.q-sign { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20mm; padding: 0 3mm 2mm; }
+.q-sign div { border-top: 1px solid #263238; padding-top: 1.5mm; font-weight: 700; font-size: 9pt; }
+.q-sign span { display: block; font-weight: 400; font-size: 8pt; }
+
+.q-section-title { font-size: 15pt; font-weight: 700; margin: 0 0 2.5mm; }
+.q-item { margin-bottom: 4mm; break-inside: avoid; }
+.q-item-head { color: var(--color-brand-dark); font-size: 11pt; font-weight: 700; margin-bottom: 1.2mm; }
+.q-item-head .sl { margin-right: 3mm; }
+.q-series { display: flex; justify-content: space-between; align-items: baseline; background: var(--color-peach); padding: 1.6mm 3mm; }
+.q-series b { font-size: 10.5pt; }
+.q-series span { font-weight: 700; font-size: 8pt; }
+.q-scope { padding: 1.4mm 3mm; font-size: 8.5pt; font-style: italic; }
+.q-spec { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.q-spec td { padding: 1.3mm 3mm; vertical-align: top; }
+.q-spec tr:nth-child(odd) td { background: var(--color-zebra); }
+.q-spec td:first-child { width: 40mm; font-weight: 700; }
+.q-spec ul, .q-spec ol { padding-left: 4mm; list-style: disc; }
+.q-spec p { margin: 0; }
+.q-qty { width: 100%; border-collapse: collapse; }
+.q-qty th { background: var(--color-slate-ink); color: #fff; font-size: 8.5pt; font-weight: 700; padding: 1.5mm 3mm; text-align: center; }
+.q-qty td { background: var(--color-peach); font-weight: 700; font-size: 10.5pt; padding: 1.6mm 3mm; text-align: center; border-bottom: 1px solid #263238; }
+.q-qty th:first-child, .q-qty td:first-child { text-align: left; }
+.q-qty th:last-child, .q-qty td:last-child { text-align: right; }
+.q-page-total { margin-top: auto; font-weight: 700; font-size: 10pt; padding-top: 2mm; }
+
+/* Hidden measuring area for pagination */
+.q-measure { position: absolute; left: -10000px; top: 0; visibility: hidden; pointer-events: none; }
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-root { display: block !important; position: static !important; overflow: visible !important; height: auto !important; padding: 0 !important; background: #fff !important; }
+  .print-root .q-zoom { zoom: 1 !important; }
+  .editor-shell { display: block !important; height: auto !important; }
+  .q-measure { display: none !important; }
+  .q-pages { gap: 0 !important; padding: 0 !important; }
+  .q-page { box-shadow: none; margin: 0; break-after: page; page-break-after: always; }
+  .q-page:last-child { break-after: auto; page-break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

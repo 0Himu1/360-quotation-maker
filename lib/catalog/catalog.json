@@ -1,0 +1,642 @@
+[
+  {
+    "id": "kitchen-cabinet-lower-part-regular-pvc",
+    "product": "Kitchen Cabinet Lower Part",
+    "series": "Regular",
+    "subSeries": "PVC",
+    "materials": "Body, 16mm pvc, palla, 16mm pvc, H-Standard",
+    "warrantyNote": "",
+    "rate": 1400,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-lower-part-regular-particle",
+    "product": "Kitchen Cabinet Lower Part",
+    "series": "Regular",
+    "subSeries": "Particle",
+    "materials": "Body, 16mm Woodchips, palla, 16mm woodchips, H-Standard",
+    "warrantyNote": "",
+    "rate": 1400,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-lower-part-regular-segun",
+    "product": "Kitchen Cabinet Lower Part",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, palla, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1400,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-lower-part-economy-hpl",
+    "product": "Kitchen Cabinet Lower Part",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon , palla, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 1850,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-lower-part-standard-hpl",
+    "product": "Kitchen Cabinet Lower Part",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2100,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-lower-part-premium-garjan",
+    "product": "Kitchen Cabinet Lower Part",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2550,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-lower-part-premium-marine",
+    "product": "Kitchen Cabinet Lower Part",
+    "series": "Premium",
+    "subSeries": "Marine",
+    "materials": "Body, 18mm Marine , palla, 18mm Marine, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2550,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-middle-part-regular-pvc",
+    "product": "Kitchen Cabinet Middle Part",
+    "series": "Regular",
+    "subSeries": "PVC",
+    "materials": "Body, 16mm pvc, palla, 16mm pvc, H-Standard",
+    "warrantyNote": "",
+    "rate": 1850,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-middle-part-regular-particle",
+    "product": "Kitchen Cabinet Middle Part",
+    "series": "Regular",
+    "subSeries": "Particle",
+    "materials": "Body, 16mm Woodchips, palla, 16mm woodchips, H-Standard",
+    "warrantyNote": "",
+    "rate": 1850,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-middle-part-regular-segun",
+    "product": "Kitchen Cabinet Middle Part",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, palla, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1850,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-middle-part-economy-hpl",
+    "product": "Kitchen Cabinet Middle Part",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon , palla, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2150,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-middle-part-standard-hpl",
+    "product": "Kitchen Cabinet Middle Part",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2450,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-middle-part-premium-garjan",
+    "product": "Kitchen Cabinet Middle Part",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2700,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-middle-part-premium-marine",
+    "product": "Kitchen Cabinet Middle Part",
+    "series": "Premium",
+    "subSeries": "Marine",
+    "materials": "Body, 18mm Marine , palla, 18mm Marine, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2700,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-upper-part-regular-pvc",
+    "product": "Kitchen Cabinet Upper Part",
+    "series": "Regular",
+    "subSeries": "PVC",
+    "materials": "Body, 16mm pvc, palla, 16mm pvc, H-Standard",
+    "warrantyNote": "",
+    "rate": 1400,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-upper-part-regular-particle",
+    "product": "Kitchen Cabinet Upper Part",
+    "series": "Regular",
+    "subSeries": "Particle",
+    "materials": "Body, 16mm Woodchips, palla, 16mm woodchips, H-Standard",
+    "warrantyNote": "",
+    "rate": 1400,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-upper-part-regular-segun",
+    "product": "Kitchen Cabinet Upper Part",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, palla, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1400,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-upper-part-economy-hpl",
+    "product": "Kitchen Cabinet Upper Part",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon , palla, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 1850,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-upper-part-standard-hpl",
+    "product": "Kitchen Cabinet Upper Part",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2100,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-upper-part-premium-garjan",
+    "product": "Kitchen Cabinet Upper Part",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2550,
+    "unit": "SQFT"
+  },
+  {
+    "id": "kitchen-cabinet-upper-part-premium-marine",
+    "product": "Kitchen Cabinet Upper Part",
+    "series": "Premium",
+    "subSeries": "Marine",
+    "materials": "Body, 18mm Marine , palla, 18mm Marine, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2550,
+    "unit": "SQFT"
+  },
+  {
+    "id": "modular-cabinet-special-garjan",
+    "product": "Modular Cabinet",
+    "series": "Special",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2550,
+    "unit": "SQFT"
+  },
+  {
+    "id": "modular-cabinet-special-marine",
+    "product": "Modular Cabinet",
+    "series": "Special",
+    "subSeries": "Marine",
+    "materials": "Body, 18mm Marine , palla, 18mm Marine, HPL, H-Standard",
+    "warrantyNote": "",
+    "rate": 2550,
+    "unit": "SQFT"
+  },
+  {
+    "id": "full-height-cabinet-regular-particle",
+    "product": "Full Height Cabinet",
+    "series": "Regular",
+    "subSeries": "Particle",
+    "materials": "Body, 16mm Woodchips, palla, 16mm woodchips, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "full-height-cabinet-regular-segun",
+    "product": "Full Height Cabinet",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, palla, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "full-height-cabinet-economy-hpl",
+    "product": "Full Height Cabinet",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon , palla, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "2-year parts guarantee and 5-year warranty.",
+    "rate": 1950,
+    "unit": "SQFT"
+  },
+  {
+    "id": "full-height-cabinet-standard-hpl",
+    "product": "Full Height Cabinet",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "Lifetime warranty and parts guarantee.",
+    "rate": 2250,
+    "unit": "SQFT"
+  },
+  {
+    "id": "full-height-cabinet-premium-garjan",
+    "product": "Full Height Cabinet",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Imported",
+    "warrantyNote": "10-year guarantee and lifetime warranty.",
+    "rate": 2600,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dinner-wagon-regular-segun",
+    "product": "Dinner Wagon",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, palla, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dinner-wagon-economy-hpl",
+    "product": "Dinner Wagon",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon , palla, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "2-year parts guarantee and 5-year warranty.",
+    "rate": 1850,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dinner-wagon-standard-hpl",
+    "product": "Dinner Wagon",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "Lifetime warranty and parts guarantee.",
+    "rate": 2250,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dinner-wagon-premium-garjan",
+    "product": "Dinner Wagon",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Imported",
+    "warrantyNote": "10-year guarantee and lifetime warranty.",
+    "rate": 2600,
+    "unit": "SQFT"
+  },
+  {
+    "id": "tv-cabinet-regular-particle",
+    "product": "TV Cabinet",
+    "series": "Regular",
+    "subSeries": "Particle",
+    "materials": "Body, 16mm Woodchips, palla, 16mm woodchips, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "tv-cabinet-regular-segun",
+    "product": "TV Cabinet",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, palla, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "tv-cabinet-economy-hpl",
+    "product": "TV Cabinet",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon , palla, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "2-year parts guarantee and 5-year warranty.",
+    "rate": 1950,
+    "unit": "SQFT"
+  },
+  {
+    "id": "tv-cabinet-standard-hpl",
+    "product": "TV Cabinet",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "Lifetime warranty and parts guarantee.",
+    "rate": 2250,
+    "unit": "SQFT"
+  },
+  {
+    "id": "tv-cabinet-premium-garjan",
+    "product": "TV Cabinet",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Imported",
+    "warrantyNote": "10-year guarantee and lifetime warranty.",
+    "rate": 2600,
+    "unit": "SQFT"
+  },
+  {
+    "id": "open-shelf-regular-particle",
+    "product": "Open Shelf",
+    "series": "Regular",
+    "subSeries": "Particle",
+    "materials": "Body, 16mm Woodchips, woodchips, H-Standard",
+    "warrantyNote": "",
+    "rate": 1550,
+    "unit": "SQFT"
+  },
+  {
+    "id": "open-shelf-regular-segun",
+    "product": "Open Shelf",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1550,
+    "unit": "SQFT"
+  },
+  {
+    "id": "open-shelf-economy-hpl",
+    "product": "Open Shelf",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "2-year parts guarantee and 5-year warranty.",
+    "rate": 1850,
+    "unit": "SQFT"
+  },
+  {
+    "id": "open-shelf-standard-hpl",
+    "product": "Open Shelf",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon, H-Standard",
+    "warrantyNote": "Lifetime warranty and parts guarantee.",
+    "rate": 2150,
+    "unit": "SQFT"
+  },
+  {
+    "id": "open-shelf-premium-garjan",
+    "product": "Open Shelf",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon, HPL, H-Imported",
+    "warrantyNote": "10-year guarantee and lifetime warranty.",
+    "rate": 2500,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dressing-unit-regular-particle",
+    "product": "Dressing Unit",
+    "series": "Regular",
+    "subSeries": "Particle",
+    "materials": "Body, 16mm Woodchips, palla, 16mm woodchips, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dressing-unit-regular-segun",
+    "product": "Dressing Unit",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, palla, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dressing-unit-economy-hpl",
+    "product": "Dressing Unit",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon , palla, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "2-year parts guarantee and 5-year warranty.",
+    "rate": 1950,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dressing-unit-standard-hpl",
+    "product": "Dressing Unit",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard dual pire mirror",
+    "warrantyNote": "Lifetime warranty and parts guarantee.",
+    "rate": 2250,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dressing-unit-premium-garjan",
+    "product": "Dressing Unit",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Imported crystal mirror",
+    "warrantyNote": "10-year guarantee and lifetime warranty.",
+    "rate": 2600,
+    "unit": "SQFT"
+  },
+  {
+    "id": "study-unit-regular-particle",
+    "product": "Study Unit",
+    "series": "Regular",
+    "subSeries": "Particle",
+    "materials": "Body, 16mm Woodchips, palla, 16mm woodchips, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "study-unit-regular-segun",
+    "product": "Study Unit",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, palla, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "study-unit-economy-hpl",
+    "product": "Study Unit",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon , palla, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "2-year parts guarantee and 5-year warranty.",
+    "rate": 1950,
+    "unit": "SQFT"
+  },
+  {
+    "id": "study-unit-standard-hpl",
+    "product": "Study Unit",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "Lifetime warranty and parts guarantee.",
+    "rate": 2250,
+    "unit": "SQFT"
+  },
+  {
+    "id": "study-unit-premium-garjan",
+    "product": "Study Unit",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Imported",
+    "warrantyNote": "10-year guarantee and lifetime warranty.",
+    "rate": 2600,
+    "unit": "SQFT"
+  },
+  {
+    "id": "ceiling-regular-gypsum",
+    "product": "Ceiling",
+    "series": "Regular",
+    "subSeries": "Gypsum",
+    "materials": "Gypsum",
+    "warrantyNote": "",
+    "rate": 220,
+    "unit": "SQFT"
+  },
+  {
+    "id": "ceiling-regular-woodtex",
+    "product": "Ceiling",
+    "series": "Regular",
+    "subSeries": "Woodtex",
+    "materials": "12mm Woodtex",
+    "warrantyNote": "",
+    "rate": 350,
+    "unit": "SQFT"
+  },
+  {
+    "id": "ceiling-economy-jutex",
+    "product": "Ceiling",
+    "series": "Economy",
+    "subSeries": "Jutex",
+    "materials": "12mm jutex",
+    "warrantyNote": "",
+    "rate": 450,
+    "unit": "SQFT"
+  },
+  {
+    "id": "ceiling-standard-seasoned-jutex",
+    "product": "Ceiling",
+    "series": "Standard",
+    "subSeries": "Seasoned Jutex",
+    "materials": "Seasoned Jutex",
+    "warrantyNote": "",
+    "rate": 550,
+    "unit": "SQFT"
+  },
+  {
+    "id": "wall-panelling-regular-louver",
+    "product": "Wall Panelling",
+    "series": "Regular",
+    "subSeries": "Louver",
+    "materials": "luber bit/Walpaper",
+    "warrantyNote": "",
+    "rate": 350,
+    "unit": "SQFT"
+  },
+  {
+    "id": "wall-panelling-regular-wpvc",
+    "product": "Wall Panelling",
+    "series": "Regular",
+    "subSeries": "WPVC",
+    "materials": "W PVC panaling",
+    "warrantyNote": "",
+    "rate": 700,
+    "unit": "SQFT"
+  },
+  {
+    "id": "wall-panelling-economy-wpvc-charcoal",
+    "product": "Wall Panelling",
+    "series": "Economy",
+    "subSeries": "WPVC Charcoal",
+    "materials": "WPVC charcole",
+    "warrantyNote": "",
+    "rate": 1250,
+    "unit": "SQFT"
+  },
+  {
+    "id": "wall-panelling-standard-imported-charcoal",
+    "product": "Wall Panelling",
+    "series": "Standard",
+    "subSeries": "Imported Charcoal",
+    "materials": "Imported charcole",
+    "warrantyNote": "",
+    "rate": 1600,
+    "unit": "SQFT"
+  },
+  {
+    "id": "granite-top-economy-granite",
+    "product": "Granite Top",
+    "series": "Economy",
+    "subSeries": "Granite",
+    "materials": "",
+    "warrantyNote": "",
+    "rate": 1100,
+    "unit": "SQFT"
+  },
+  {
+    "id": "marble-top-standard-marble",
+    "product": "Marble Top",
+    "series": "Standard",
+    "subSeries": "Marble",
+    "materials": "",
+    "warrantyNote": "",
+    "rate": 1400,
+    "unit": "SQFT"
+  },
+  {
+    "id": "quartz-top-premium-quartz",
+    "product": "Quartz Top",
+    "series": "Premium",
+    "subSeries": "Quartz",
+    "materials": "",
+    "warrantyNote": "",
+    "rate": 1800,
+    "unit": "SQFT"
+  },
+  {
+    "id": "light-point-standard-standard",
+    "product": "Light Point",
+    "series": "Standard",
+    "subSeries": "Standard",
+    "materials": "",
+    "warrantyNote": "",
+    "rate": 1800,
+    "unit": "NOS"
+  }
+]
