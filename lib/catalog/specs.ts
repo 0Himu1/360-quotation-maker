@@ -58,9 +58,7 @@ function cabinetRows(v: Variant): SpecRow[] {
   const hasHpl = /hpl/i.test(m);
   const hasShutter = /palla/i.test(m);
   const rows: SpecRow[] = [];
-  rows.push({ label: "Body", value: `${board(m)}. Structural body, partitions, shelves and frame.` });
-  // The sheet gives one board for the whole carcass; back panel material awaits manager confirmation.
-  rows.push({ label: "Back", value: `Back panel in ${board(m)}.` });
+  rows.push({ label: hasHpl ? "Body and back" : "Body and frame", value: `${board(m)}. Structural body, partitions, shelves and frame.` });
   if (hasShutter) rows.push({ label: hasHpl ? "Front panel" : "Front shutters", value: `${board(m)}.` });
   if (hasHpl) rows.push({ label: "Edge finish", value: "1.0 mm PVC edge banding with matching moldings." });
   if (/crystal mirror/i.test(m)) rows.push({ label: "Mirror", value: "Crystal mirror." });
