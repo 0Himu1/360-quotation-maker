@@ -72,7 +72,8 @@ export default function QuotationsPage() {
               <tbody>
                 {shown.map(q => (
                   <tr key={q.id} className="border-t border-slate-100 hover:bg-orange-50/40">
-                    <td className="px-4 py-3 font-medium"><Link className="text-brand-dark hover:underline" href={`/quotation/${q.id}`}>{q.number}</Link></td>
+                    <td className="px-4 py-3 font-medium"><Link className="text-brand-dark hover:underline" href={`/quotation/${q.id}`}>{q.number}</Link>
+                      {q.agreement && <span className="ml-2 rounded bg-peach px-1.5 py-0.5 text-[11px] font-semibold text-brand-dark">Agreement</span>}</td>
                     <td className="px-4 py-3"><div className="font-medium">{q.clientName || "—"}</div><div className="text-xs text-slate-500">{q.phone}</div></td>
                     <td className="px-4 py-3 text-slate-600">{q.projectLocation || q.clientAddress}</td>
                     <td className="px-4 py-3 text-slate-600">{longDate(q.date)}</td>

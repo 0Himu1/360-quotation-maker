@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { findVariant, seriesFor, subSeriesFor, variantById } from "@/lib/catalog";
 import { defaultDescription } from "@/lib/catalog/specs";
-import type { Item, Quote } from "@/lib/types";
+import type { Agreement, Item, ParaKey, Quote } from "@/lib/types";
 
 export interface QuotationsState {
   quotes: Quote[];
@@ -155,6 +155,25 @@ const slice = createSlice({
         item.series = payload.series;
         resolveSelection(item);
       }
+      touch(q, payload.now);
+    },
+    /** First time the Agreement view is opened. Never overwrites an existing agreement. */
+    initAgreement(state, { payload }: PayloadAction<{ quoteId: string; agreement: Agreement; now: string }>) {
+      const q = find(state, payload.quoteId);
+      if (!q || q.agreement) return;
+      q.agreement = payload.agreement;
+      touch(q, payload.now);
+    },
+    updateAgreement(state, { payload }: PayloadAction<{ quoteId: string; patch: Partial<Omit<Agreement, "paras">>; now: string }>) {
+      const q = find(state, payload.quoteId);
+      if (!q?.agreement) return;
+      Object.assign(q.agreement, payload.patch);
+      touch(q, payload.now);
+    },
+    setAgreementPara(state, { payload }: PayloadAction<{ quoteId: string; key: ParaKey; html: string; now: string }>) {
+      const q = find(state, payload.quoteId);
+      if (!q?.agreement) return;
+      q.agreement.paras[payload.key] = payload.html;
       touch(q, payload.now);
     },
   },

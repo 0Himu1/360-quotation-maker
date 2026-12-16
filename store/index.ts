@@ -5,7 +5,7 @@ import {
   persistReducer, persistStore, type PersistedState,
 } from "redux-persist";
 import quotations from "./quotationsSlice";
-import settings from "./settingsSlice";
+import settings, { initialSettings } from "./settingsSlice";
 
 /** localStorage adapter that is safe during server rendering. */
 const storage = {
@@ -23,11 +23,24 @@ export type RootState = ReturnType<typeof rootReducer>;
 
 const persistConfig = {
   key: "360-quotation-app",
-  version: 2,
+  version: 3,
   storage,
-  // Version 1 was the old draft app with a different data shape: start fresh.
   migrate: async (state: PersistedState) => {
+    // Version 1 was the old draft app with a different data shape: start fresh.
     if (state && state._persist && state._persist.version < 2) return undefined as unknown as PersistedState;
+    // Version 3 added agreement settings. The saved settings object replaces the default one on load,
+    // so fill in any settings key that is missing.
+    const saved = state as (PersistedState & { settings?: Partial<RootState["settings"]> }) | undefined;
+    if (saved?.settings) {
+      return {
+        ...saved,
+        settings: {
+          ...initialSettings,
+          ...saved.settings,
+          agreementParas: { ...initialSettings.agreementParas, ...(saved.settings.agreementParas ?? {}) },
+        },
+      } as PersistedState;
+    }
     return state;
   },
 };

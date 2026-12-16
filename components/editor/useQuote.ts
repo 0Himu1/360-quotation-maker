@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { newId } from "@/lib/newQuote";
-import type { Item, Quote } from "@/lib/types";
+import type { Agreement, Item, ParaKey, Quote } from "@/lib/types";
 import { useAppDispatch } from "@/store";
 import { quotationActions as A } from "@/store/quotationsSlice";
 
@@ -27,6 +27,9 @@ export function useQuoteActions(quoteId: string) {
       dispatch(A.updateItem({ quoteId, itemId, patch, now: now() })),
     resetDescription: (itemId: string) => dispatch(A.resetItemDescription({ quoteId, itemId, now: now() })),
     applySeriesToAll: (series: string) => dispatch(A.applySeriesToAll({ quoteId, series, now: now() })),
+    initAgreement: (agreement: Agreement) => dispatch(A.initAgreement({ quoteId, agreement, now: now() })),
+    updateAgreement: (patch: Partial<Omit<Agreement, "paras">>) => dispatch(A.updateAgreement({ quoteId, patch, now: now() })),
+    setAgreementPara: (key: ParaKey, html: string) => dispatch(A.setAgreementPara({ quoteId, key, html, now: now() })),
   }), [dispatch, quoteId]);
 }
 

@@ -67,10 +67,18 @@ function paginate(h: Heights, entries: NumberedItem[], hasTerms: boolean): Page[
   return pages;
 }
 
-const outerHeight = (el: Element | null | undefined) => {
+/** Height in CSS px at 100% zoom. The preview pane applies CSS zoom, which scales getBoundingClientRect. */
+const outerHeight = (el: Element | null | undefined, scale = 1) => {
   if (!el) return 0;
   const style = getComputedStyle(el);
-  return el.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+  return el.getBoundingClientRect().height / scale + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+};
+
+/** Current zoom of the measuring page: rendered height / layout height. */
+const zoomScale = (root: HTMLElement) => {
+  const page = root.querySelector<HTMLElement>(".q-page");
+  if (!page || !page.offsetHeight) return 1;
+  return page.getBoundingClientRect().height / page.offsetHeight || 1;
 };
 
 export default function QuotationDocument({ quote, settings, onPageCount }: {
@@ -91,16 +99,17 @@ export default function QuotationDocument({ quote, settings, onPageCount }: {
     const root = measureRef.current;
     if (!root) return;
     const q = (sel: string) => root.querySelector(sel);
+    const scale = zoomScale(root);
     const items: Record<string, number> = {};
-    root.querySelectorAll<HTMLElement>("[data-item]").forEach(el => { items[el.dataset.item!] = outerHeight(el); });
+    root.querySelectorAll<HTMLElement>("[data-item]").forEach(el => { items[el.dataset.item!] = outerHeight(el, scale); });
     const next: Heights = {
       body: (q(".q-body") as HTMLElement | null)?.clientHeight ?? 0,
-      intro: outerHeight(q("[data-m=intro]")),
-      summary: outerHeight(q("[data-m=summary]")),
-      terms: outerHeight(q("[data-m=terms]")),
-      sign: outerHeight(q("[data-m=sign]")) + 8,
-      title: outerHeight(q("[data-m=title]")),
-      pageTotal: outerHeight(q("[data-m=pagetotal]")),
+      intro: outerHeight(q("[data-m=intro]"), scale),
+      summary: outerHeight(q("[data-m=summary]"), scale),
+      terms: outerHeight(q("[data-m=terms]"), scale),
+      sign: outerHeight(q("[data-m=sign]"), scale) + 8,
+      title: outerHeight(q("[data-m=title]"), scale),
+      pageTotal: outerHeight(q("[data-m=pagetotal]"), scale),
       items,
     };
     setHeights(prev => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));

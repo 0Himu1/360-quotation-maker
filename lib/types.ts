@@ -33,8 +33,43 @@ export interface Quote {
   discount: string;
   showWarranty: boolean;
   termsHtml: string;
+  /** Created the first time the Agreement view is opened. */
+  agreement?: Agreement;
   createdAt: string;
   updatedAt: string;
+}
+
+export type ParaKey =
+  | "opening" | "job" | "introduction" | "materials" | "services" | "scope"
+  | "payment" | "general" | "changes" | "cancellation" | "validity";
+
+export interface PaymentStage {
+  id: string;
+  label: string;
+  percent: string;
+}
+
+export interface BankDetails {
+  bank: string;
+  accountName: string;
+  accountNumber: string;
+  branch: string;
+}
+
+export interface Agreement {
+  title: string;
+  date: string;
+  /** e.g. "Residence at Mirpur DOHS". Used as {{project}} in the text. */
+  projectDescription: string;
+  durationDays: string;
+  validityMonths: string;
+  phases: string;
+  vatNote: string;
+  payments: PaymentStage[];
+  companySignatories: string[];
+  clientSignatories: string[];
+  clientBank: BankDetails;
+  paras: Record<ParaKey, string>;
 }
 
 export interface Settings {
@@ -43,4 +78,6 @@ export interface Settings {
   defaultTitle: string;
   signatoryName: string;
   signatoryTitle: string;
+  /** Default agreement paragraph text, copied into each new agreement. */
+  agreementParas: Record<ParaKey, string>;
 }
