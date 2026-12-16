@@ -32,14 +32,25 @@ export default function AgreementCard({ quote, agreement, settings, actions }: {
     set({ payments: agreement.payments.map(p => (p.id === id ? { ...p, ...patch } : p)) });
   const setName = (key: "companySignatories" | "clientSignatories", index: number, value: string) =>
     set({ [key]: agreement[key].map((n, i) => (i === index ? value : n)) });
+  // The project text follows the location while it still holds the automatic "residence at …" wording.
+  const setLocation = (value: string) => {
+    const auto = (where: string) => (where.trim() ? `residence at ${where.trim()}` : "residence");
+    const oldWhere = quote.projectLocation.trim() || quote.clientAddress.trim();
+    actions.update({ projectLocation: value });
+    if (agreement.projectDescription === auto(oldWhere)) set({ projectDescription: auto(value.trim() || quote.clientAddress) });
+  };
   const setBank = (key: keyof BankDetails, value: string) => set({ clientBank: { ...agreement.clientBank, [key]: value } });
 
   return (
     <>
       <section className="card space-y-4">
         <h2 className="flex items-center gap-2 font-semibold"><FileSignature size={17} /> Agreement details</h2>
-        <p className="text-xs text-slate-500">Client name, address and the total come from the quotation. Change them in the Quotation view.</p>
+        <p className="text-xs text-slate-500">Client address and project location are shared with the quotation: a change here also changes the quotation. Client name and the total come from the Quotation view.</p>
         <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block sm:col-span-2"><span className="field-label">Client address</span>
+            <input className="input" value={quote.clientAddress} onChange={e => actions.update({ clientAddress: e.target.value })} /></label>
+          <label className="block sm:col-span-2"><span className="field-label">Project location</span>
+            <input className="input" value={quote.projectLocation} onChange={e => setLocation(e.target.value)} /></label>
           <label className="block sm:col-span-2"><span className="field-label">Title</span>
             <input className="input" value={agreement.title} onChange={text("title")} /></label>
           <label className="block"><span className="field-label">Agreement date</span>
