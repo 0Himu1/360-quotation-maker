@@ -47,6 +47,9 @@ export interface PaymentStage {
   id: string;
   label: string;
   percent: string;
+  /** Fixed taka amount instead of a percent (e.g. a BDT 2,00,000 advance). */
+  fixed?: boolean;
+  amount?: string;
 }
 
 export interface BankDetails {

@@ -127,6 +127,8 @@ html, body { background: #f4f5f7; color: #1f2933; }
 .a-table { margin: 0 0 2mm; }
 .a-table .q-band { margin-top: 1mm; }
 .a-pay { font-size: 9pt; }
+/* Money amounts are bold throughout the agreement. */
+.a-table .num, .a-table .q-words { font-weight: 700; }
 .a-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; margin: 6mm 0 2mm; font-size: 9pt; }
 .a-parties b { display: block; font-size: 10pt; }
 .a-parties span { display: block; color: #455a64; }

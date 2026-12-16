@@ -149,31 +149,53 @@ export function newAgreement(quote: Quote, settings: Settings): Agreement {
 export interface PaymentRow {
   id: string;
   label: string;
+  fixed: boolean;
   percent: number;
   amount: number;
 }
 
-/** Stage amounts from the total. When the stages add up to 100%, the last one takes the rounding remainder. */
+const fixedAmount = (p: PaymentStage) => Math.max(0, Math.round(toNumber(p.amount)));
+
+/** Sum of the fixed-amount stages. */
+export const fixedSum = (agreement: Agreement) =>
+  agreement.payments.reduce((s, p) => s + (p.fixed ? fixedAmount(p) : 0), 0);
+
+/** Sum of the percent stages only. */
+export const percentSum = (agreement: Agreement) =>
+  agreement.payments.reduce((s, p) => s + (p.fixed ? 0 : Math.max(0, toNumber(p.percent))), 0);
+
+export const hasPercentStages = (agreement: Agreement) => agreement.payments.some(p => !p.fixed);
+
+/**
+ * Stage amounts. Fixed-amount stages are taken first; percent stages share the balance
+ * (total minus fixed amounts). With no fixed stage the balance is the whole total.
+ * When the percent stages add up to 100%, the last one takes the rounding remainder.
+ */
 export function paymentRows(agreement: Agreement, total: number): PaymentRow[] {
-  const rows = agreement.payments.map(p => {
+  const balance = Math.max(0, total - fixedSum(agreement));
+  const rows: PaymentRow[] = agreement.payments.map(p => {
+    if (p.fixed) return { id: p.id, label: p.label, fixed: true, percent: 0, amount: fixedAmount(p) };
     const percent = Math.max(0, toNumber(p.percent));
-    return { id: p.id, label: p.label, percent, amount: Math.round((total * percent) / 100) };
+    return { id: p.id, label: p.label, fixed: false, percent, amount: Math.round((balance * percent) / 100) };
   });
-  const sum = rows.reduce((s, r) => s + r.percent, 0);
-  if (rows.length && Math.abs(sum - 100) < 1e-9) {
-    const others = rows.slice(0, -1).reduce((s, r) => s + r.amount, 0);
-    rows[rows.length - 1].amount = total - others;
+  const percentRows = rows.filter(r => !r.fixed);
+  if (percentRows.length && Math.abs(percentSum(agreement) - 100) < 1e-9) {
+    const others = percentRows.slice(0, -1).reduce((s, r) => s + r.amount, 0);
+    percentRows[percentRows.length - 1].amount = balance - others;
   }
   return rows;
 }
 
-export const percentSum = (agreement: Agreement) =>
-  agreement.payments.reduce((s, p) => s + Math.max(0, toNumber(p.percent)), 0);
-
 export function agreementWarnings(quote: Quote, agreement: Agreement): string[] {
   const list: string[] = [];
+  const total = totals(quote).total;
   const sum = percentSum(agreement);
-  if (Math.abs(sum - 100) > 1e-9) list.push(`Payment stages add up to ${money(sum)}%, not 100%.`);
+  const fixed = fixedSum(agreement);
+  if (hasPercentStages(agreement) && Math.abs(sum - 100) > 1e-9) list.push(`Percent stages add up to ${money(sum)}%, not 100%.`);
+  if (fixed > total) list.push(`Fixed payments (BDT ${money(fixed)}) are more than the total (BDT ${money(total)}).`);
+  if (!hasPercentStages(agreement) && agreement.payments.length && fixed !== total) {
+    list.push(`Fixed payments add up to BDT ${money(fixed)}, not the total BDT ${money(total)}.`);
+  }
   if (!quote.clientName.trim()) list.push("Client name is empty.");
   if (!quote.clientAddress.trim()) list.push("Client address is empty.");
   if (!agreement.projectDescription.trim()) list.push("Project description is empty.");
@@ -207,8 +229,14 @@ export function tokenValues(quote: Quote, agreement: Agreement, settings: Settin
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** Client name and money amounts are printed bold everywhere in the agreement. */
+const BOLD_TOKENS = new Set<AgreementToken>(["client", "total", "totalWords"]);
+
 /** Replace {{token}} with escaped values. Table tokens and unknown tokens are left as they are. */
 export function fillTokens(html: string, values: Record<AgreementToken, string>): string {
-  return html.replace(/\{\{\s*([a-zA-Z]+)\s*\}\}/g, (match, name: string) =>
-    name in values ? escapeHtml(values[name as AgreementToken]) : match);
+  return html.replace(/\{\{\s*([a-zA-Z]+)\s*\}\}/g, (match, name: string) => {
+    if (!(name in values)) return match;
+    const value = escapeHtml(values[name as AgreementToken]);
+    return BOLD_TOKENS.has(name as AgreementToken) ? `<strong>${value}</strong>` : value;
+  });
 }

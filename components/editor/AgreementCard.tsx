@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertTriangle, ChevronDown, ChevronRight, FileSignature, Landmark, Plus, RotateCcw, Trash2, Users, Wallet } from "lucide-react";
-import { AGREEMENT_PARAS, AGREEMENT_TOKENS, agreementParasFrom, agreementWarnings, paraHeading, paymentRows, percentSum } from "@/lib/agreement";
+import { AGREEMENT_PARAS, AGREEMENT_TOKENS, agreementParasFrom, agreementWarnings, paraHeading, fixedSum, hasPercentStages, paymentRows, percentSum } from "@/lib/agreement";
 import { totals } from "@/lib/calc";
 import { money } from "@/lib/format";
 import { newId } from "@/lib/newQuote";
@@ -18,6 +18,8 @@ export default function AgreementCard({ quote, agreement, settings, actions }: {
   const total = totals(quote).total;
   const rows = paymentRows(agreement, total);
   const sum = percentSum(agreement);
+  const fixed = fixedSum(agreement);
+  const anyPercent = hasPercentStages(agreement);
   const problems = agreementWarnings(quote, agreement);
   const defaults = agreementParasFrom(settings);
   const [open, setOpen] = useState<ParaKey | null>(null);
@@ -26,7 +28,7 @@ export default function AgreementCard({ quote, agreement, settings, actions }: {
   const text = (key: "title" | "date" | "projectDescription" | "durationDays" | "validityMonths" | "phases" | "vatNote") =>
     (e: React.ChangeEvent<HTMLInputElement>) => set({ [key]: e.target.value });
 
-  const setPayment = (id: string, patch: { label?: string; percent?: string }) =>
+  const setPayment = (id: string, patch: { label?: string; percent?: string; fixed?: boolean; amount?: string }) =>
     set({ payments: agreement.payments.map(p => (p.id === id ? { ...p, ...patch } : p)) });
   const setName = (key: "companySignatories" | "clientSignatories", index: number, value: string) =>
     set({ [key]: agreement[key].map((n, i) => (i === index ? value : n)) });
@@ -65,11 +67,24 @@ export default function AgreementCard({ quote, agreement, settings, actions }: {
             <div key={p.id} className="flex items-center gap-2">
               <span className="w-5 text-right text-xs font-semibold text-slate-500">{i + 1}</span>
               <input className="input flex-1" value={p.label} aria-label={`Stage ${i + 1} label`} onChange={e => setPayment(p.id, { label: e.target.value })} />
-              <span className="relative w-20 shrink-0">
-                <input className="input pr-6 text-right" inputMode="decimal" value={p.percent} aria-label={`Stage ${i + 1} percent`}
-                  onChange={e => setPayment(p.id, { percent: percentInput(e.target.value) })} />
-                <span className="pointer-events-none absolute right-2 top-2 text-sm text-slate-400">%</span>
-              </span>
+              <select className="input w-16 shrink-0 px-1.5" value={p.fixed ? "amount" : "percent"} aria-label={`Stage ${i + 1} type`}
+                title="Percent of the balance, or a fixed taka amount"
+                onChange={e => setPayment(p.id, e.target.value === "amount"
+                  ? { fixed: true, amount: p.amount || String(rows[i]?.amount ?? "") }
+                  : { fixed: false })}>
+                <option value="percent">%</option>
+                <option value="amount">৳</option>
+              </select>
+              {p.fixed ? (
+                <input className="input w-28 shrink-0 text-right" inputMode="numeric" placeholder="200000" value={p.amount ?? ""} aria-label={`Stage ${i + 1} amount`}
+                  onChange={e => setPayment(p.id, { amount: percentInput(e.target.value) })} />
+              ) : (
+                <span className="relative w-28 shrink-0">
+                  <input className="input pr-6 text-right" inputMode="decimal" value={p.percent} aria-label={`Stage ${i + 1} percent`}
+                    onChange={e => setPayment(p.id, { percent: percentInput(e.target.value) })} />
+                  <span className="pointer-events-none absolute right-2 top-2 text-sm text-slate-400">%</span>
+                </span>
+              )}
               <span className="w-24 shrink-0 text-right text-sm font-medium">৳{money(rows[i]?.amount ?? 0)}</span>
               <button className="btn btn-danger px-2" title="Remove stage" onClick={() => set({ payments: agreement.payments.filter(x => x.id !== p.id) })}>
                 <Trash2 size={14} />
@@ -81,8 +96,14 @@ export default function AgreementCard({ quote, agreement, settings, actions }: {
           <button className="btn" onClick={() => set({ payments: [...agreement.payments, { id: newId(), label: "", percent: "" }] })}>
             <Plus size={14} /> Add stage
           </button>
-          <span className={`text-sm font-semibold ${Math.abs(sum - 100) > 1e-9 ? "text-red-600" : "text-emerald-700"}`}>Total {money(sum)}%</span>
+          <span className="text-right text-sm font-semibold">
+            {fixed > 0 && <span className="mr-3 text-slate-600">Fixed ৳{money(fixed)}</span>}
+            {anyPercent && <span className={Math.abs(sum - 100) > 1e-9 ? "text-red-600" : "text-emerald-700"}>{money(sum)}%{fixed > 0 ? " of balance" : ""}</span>}
+          </span>
         </div>
+        <p className="text-xs text-slate-500">
+          Choose ৳ for a fixed amount, such as a ৳2,00,000 advance. The % stages then share the balance (total minus fixed amounts) and should add up to 100%.
+        </p>
       </section>
 
       <section className="card space-y-4">

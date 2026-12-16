@@ -90,6 +90,7 @@ export function PieceBlock({ piece, tables }: { piece: Piece; tables: Record<"su
 }
 
 export function PaymentTable({ rows, total }: { rows: PaymentRow[]; total: number }) {
+  const anyFixed = rows.some(r => r.fixed);
   return (
     <div>
       <table className="q-table a-pay">
@@ -97,7 +98,7 @@ export function PaymentTable({ rows, total }: { rows: PaymentRow[]; total: numbe
           <tr>
             <th style={{ width: "12mm" }}>SL</th>
             <th>Payment stage</th>
-            <th className="ctr" style={{ width: "18mm" }}>Share</th>
+            <th className="ctr" style={{ width: anyFixed ? "30mm" : "18mm" }}>Share</th>
             <th className="num" style={{ width: "36mm" }}>Amount (BDT)</th>
           </tr>
         </thead>
@@ -106,7 +107,7 @@ export function PaymentTable({ rows, total }: { rows: PaymentRow[]; total: numbe
             <tr key={r.id}>
               <td><b>{i + 1}</b></td>
               <td>{r.label}</td>
-              <td className="ctr">{money(r.percent)}%</td>
+              <td className="ctr">{r.fixed ? "Fixed amount" : `${money(r.percent)}%${anyFixed ? " of balance" : ""}`}</td>
               <td className="num">{money(r.amount)}</td>
             </tr>
           ))}
