@@ -23,7 +23,7 @@ export function useQuoteActions(quoteId: string) {
     moveItem: (from: number, to: number) => dispatch(A.moveItem({ quoteId, from, to, now: now() })),
     select: (itemId: string, part: "product" | "series" | "subSeries", value: string) =>
       dispatch(A.selectVariantPart({ quoteId, itemId, part, value, now: now() })),
-    updateItem: (itemId: string, patch: Partial<Pick<Item, "applicationName" | "applicationArea" | "quantity" | "unit" | "descriptionHtml">>) =>
+    updateItem: (itemId: string, patch: Partial<Pick<Item, "applicationName" | "applicationArea" | "quantity" | "unit" | "rate" | "descriptionHtml">>) =>
       dispatch(A.updateItem({ quoteId, itemId, patch, now: now() })),
     resetDescription: (itemId: string) => dispatch(A.resetItemDescription({ quoteId, itemId, now: now() })),
     applySeriesToAll: (series: string) => dispatch(A.applySeriesToAll({ quoteId, series, now: now() })),

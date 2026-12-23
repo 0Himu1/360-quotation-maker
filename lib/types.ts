@@ -10,7 +10,7 @@ export interface Item {
   applicationArea: string;
   unit: Unit;
   quantity: string;
-  /** Copied from the catalog when the variant is picked. Not editable. */
+  /** Copied from the catalog when the variant is picked. Can be overridden per quotation (Edit); the catalog is not changed. */
   rate: number;
   warrantyNote: string;
   descriptionHtml: string;

@@ -127,11 +127,14 @@ const slice = createSlice({
       resolveSelection(item);
       touch(find(state, payload.quoteId)!, payload.now);
     },
-    updateItem(state, { payload }: PayloadAction<{ quoteId: string; itemId: string; patch: Partial<Pick<Item, "applicationName" | "applicationArea" | "quantity" | "unit" | "descriptionHtml">>; now: string }>) {
+    updateItem(state, { payload }: PayloadAction<{ quoteId: string; itemId: string; patch: Partial<Pick<Item, "applicationName" | "applicationArea" | "quantity" | "unit" | "rate" | "descriptionHtml">>; now: string }>) {
       const q = find(state, payload.quoteId);
       const item = q?.items.find(i => i.id === payload.itemId);
       if (!q || !item) return;
-      Object.assign(item, payload.patch);
+      const patch = { ...payload.patch };
+      // Rate override applies to this quotation only; the catalog is never changed.
+      if (patch.rate !== undefined) patch.rate = Number.isFinite(patch.rate) ? Math.max(0, patch.rate) : 0;
+      Object.assign(item, patch);
       touch(q, payload.now);
     },
     resetItemDescription(state, { payload }: PayloadAction<{ quoteId: string; itemId: string; now: string }>) {

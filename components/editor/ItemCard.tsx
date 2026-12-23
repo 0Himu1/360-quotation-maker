@@ -4,9 +4,9 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Copy, GripVertical, Layers, LayoutGrid, Pencil, RotateCcw, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { products, seriesFor, subSeriesFor } from "@/lib/catalog";
+import { products, seriesFor, subSeriesFor, variantById } from "@/lib/catalog";
 import { lineTotal } from "@/lib/calc";
-import { money } from "@/lib/format";
+import { money, toNumber } from "@/lib/format";
 import type { Item } from "@/lib/types";
 import RichTextEditor from "./RichTextEditor";
 import type { QuoteActions } from "./useQuote";
@@ -21,10 +21,20 @@ interface Props {
 export default function ItemCard({ item, index, actions, areaListId }: Props) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
   const [editing, setEditing] = useState(false);
+  /** Text typed in the rate box while it has focus; null shows the stored rate. */
+  const [rateDraft, setRateDraft] = useState<string | null>(null);
   const seriesOptions = item.product ? seriesFor(item.product) : [];
   const subOptions = item.product && item.series ? subSeriesFor(item.product, item.series) : [];
   const ready = Boolean(item.variantId);
   const set = (patch: Parameters<QuoteActions["updateItem"]>[1]) => actions.updateItem(item.id, patch);
+  const catalogRate = variantById(item.variantId)?.rate;
+  const rateChanged = ready && catalogRate !== undefined && item.rate !== catalogRate;
+  const onRateChange = (raw: string) => {
+    // Digits and one decimal point only.
+    const clean = raw.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+    setRateDraft(clean);
+    set({ rate: toNumber(clean) });
+  };
 
   return (
     <div ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }}
@@ -38,7 +48,7 @@ export default function ItemCard({ item, index, actions, areaListId }: Props) {
         {item.series && <span className="rounded-full bg-peach px-2 py-0.5 text-xs font-medium text-brand-dark">{item.series}</span>}
         <div className="ml-auto flex gap-1">
           <button type="button" className={`btn px-2 py-1 text-xs ${editing ? "border-brand text-brand-dark" : ""}`} onClick={() => setEditing(v => !v)} disabled={!ready}
-            title={ready ? "Edit description" : "Choose a product first"}>
+            title={ready ? "Edit rate and description" : "Choose a product first"}>
             <Pencil size={13} /> {editing ? "Close" : "Edit"}
           </button>
           <button type="button" className="btn px-2 py-1" title="Duplicate item" onClick={() => actions.duplicateItem(item.id)}><Copy size={13} /></button>
@@ -92,8 +102,23 @@ export default function ItemCard({ item, index, actions, areaListId }: Props) {
           <input className="input" inputMode="decimal" placeholder={item.unit === "NOS" ? "Nos" : "Sqft"} value={item.quantity}
             onChange={e => set({ quantity: e.target.value.replace(/[^0-9.]/g, "") })} />
         </label>
-        <label className="block"><span className="field-label">Rate (BDT)</span>
-          <input className="input" readOnly tabIndex={-1} value={ready ? `৳${money(item.rate)}` : ""} placeholder="From catalog" title="Rate comes from the product catalog" />
+        <label className="block"><span className="field-label">Rate (BDT){rateChanged && <span className="ml-1 text-brand-dark">· edited</span>}</span>
+          {editing && ready ? (
+            <input className="input border-brand" inputMode="decimal" placeholder="Rate" title="Rate for this quotation only. The catalog does not change."
+              value={rateDraft ?? String(item.rate)}
+              onFocus={() => setRateDraft(String(item.rate))}
+              onBlur={() => setRateDraft(null)}
+              onChange={e => onRateChange(e.target.value)} />
+          ) : (
+            <input className="input" readOnly tabIndex={-1} value={ready ? `৳${money(item.rate)}` : ""} placeholder="From catalog"
+              title={rateChanged ? `Edited for this quotation. Catalog rate: ৳${money(catalogRate!)}` : "Rate comes from the product catalog. Click Edit to change it for this quotation."} />
+          )}
+          {editing && rateChanged && (
+            <button type="button" className="mt-1 flex items-center gap-1 whitespace-nowrap text-xs text-slate-500 hover:text-brand-dark" title="Go back to the catalog rate"
+              onClick={() => { setRateDraft(null); set({ rate: catalogRate! }); }}>
+              <RotateCcw size={11} /> Catalog ৳{money(catalogRate!)}
+            </button>
+          )}
         </label>
         <label className="block"><span className="field-label">Total price</span>
           <input className="input font-semibold !text-brand-dark" readOnly tabIndex={-1} value={`৳${money(lineTotal(item))}`} />
