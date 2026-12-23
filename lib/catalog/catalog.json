@@ -638,5 +638,95 @@
     "warrantyNote": "",
     "rate": 1800,
     "unit": "NOS"
+  },
+  {
+    "id": "cabinet-regular-particle",
+    "product": "Cabinet",
+    "series": "Regular",
+    "subSeries": "Particle",
+    "materials": "Body, 16mm Woodchips, palla, 16mm woodchips, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "cabinet-regular-segun",
+    "product": "Cabinet",
+    "series": "Regular",
+    "subSeries": "Segun",
+    "materials": "Body, 16mm Segun, palla, 16mm Segun, H-Standard",
+    "warrantyNote": "",
+    "rate": 1650,
+    "unit": "SQFT"
+  },
+  {
+    "id": "cabinet-economy-hpl",
+    "product": "Cabinet",
+    "series": "Economy",
+    "subSeries": "HPL",
+    "materials": "Body, 16mm Gorjon , palla, 16mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "2-year parts guarantee and 5-year warranty.",
+    "rate": 1950,
+    "unit": "SQFT"
+  },
+  {
+    "id": "cabinet-standard-hpl",
+    "product": "Cabinet",
+    "series": "Standard",
+    "subSeries": "HPL",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Standard",
+    "warrantyNote": "Lifetime warranty and parts guarantee.",
+    "rate": 2250,
+    "unit": "SQFT"
+  },
+  {
+    "id": "cabinet-premium-garjan",
+    "product": "Cabinet",
+    "series": "Premium",
+    "subSeries": "Garjan",
+    "materials": "Body, 18mm Gorjon , palla, 18mm Gorjon, HPL, H-Imported",
+    "warrantyNote": "10-year guarantee and lifetime warranty.",
+    "rate": 2600,
+    "unit": "SQFT"
+  },
+  {
+    "id": "dinner-wagon-premium-illuminated-glass",
+    "product": "Dinner Wagon",
+    "series": "Premium",
+    "subSeries": "Illuminated Glass",
+    "materials": "Body and shelves, 18mm Gorjon, HPL, glass doors, integrated lighting, H-Imported",
+    "warrantyNote": "",
+    "rate": 3500,
+    "unit": "SQFT"
+  },
+  {
+    "id": "bed-premium-standard",
+    "product": "Bed",
+    "series": "Premium",
+    "subSeries": "Standard",
+    "materials": "Garjan plywood, imported upholstery fabric, foam padding",
+    "warrantyNote": "",
+    "rate": 40000,
+    "unit": "NOS"
+  },
+  {
+    "id": "telescopic-sliding-door-standard-glass",
+    "product": "Telescopic Sliding Door",
+    "series": "Standard",
+    "subSeries": "Glass",
+    "materials": "Aluminium frame, 6mm tempered glass, aluminium track, nylon rollers, H-Standard",
+    "warrantyNote": "",
+    "rate": 1800,
+    "unit": "SQFT"
+  },
+  {
+    "id": "telescopic-sliding-door-premium-glass",
+    "product": "Telescopic Sliding Door",
+    "series": "Premium",
+    "subSeries": "Glass",
+    "materials": "Aluminium frame, 8mm tempered glass, aluminium track, ball-bearing rollers, soft-close, H-Imported",
+    "warrantyNote": "",
+    "rate": 2600,
+    "unit": "SQFT"
   }
 ]

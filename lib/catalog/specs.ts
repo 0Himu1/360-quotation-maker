@@ -20,6 +20,7 @@ const CABINET_SCOPE: Record<string, string> = {
   "Kitchen Cabinet Upper Part": "kitchen upper cabinet",
   "Modular Cabinet": "modular cabinet",
   "Full Height Cabinet": "full height cabinet",
+  Cabinet: "cabinet",
   "Dinner Wagon": "dinner wagon",
   "TV Cabinet": "TV cabinet",
   "Open Shelf": "open shelf unit",
@@ -54,11 +55,21 @@ function hardware(materials: string, touchLatch: boolean): string {
 }
 
 function cabinetRows(v: Variant): SpecRow[] {
+  const illuminated = v.id === "dinner-wagon-premium-illuminated-glass";
   const m = v.materials;
   const hasHpl = /hpl/i.test(m);
   const hasShutter = /palla/i.test(m);
   const rows: SpecRow[] = [];
-  rows.push({ label: hasHpl ? "Body and back" : "Body and frame", value: `${board(m)}. Structural body, partitions, shelves and frame.` });
+  if (illuminated) {
+    rows.push(
+      { label: "Body and back", value: `${board(m)}.` },
+      { label: "Display doors", value: "Glass doors with imported hinges and fittings." },
+      { label: "Shelves", value: `${board(m)}. Shelf layout as per approved design.` },
+      { label: "Lighting", value: "Integrated lighting for the display shelves, including installation." },
+    );
+  } else {
+    rows.push({ label: hasHpl ? "Body and back" : "Body and frame", value: `${board(m)}. Structural body, partitions, shelves and frame.` });
+  }
   if (hasShutter) rows.push({ label: hasHpl ? "Front panel" : "Front shutters", value: `${board(m)}.` });
   if (hasHpl) rows.push({ label: "Edge finish", value: "1.0 mm PVC edge banding with matching moldings." });
   if (/crystal mirror/i.test(m)) rows.push({ label: "Mirror", value: "Crystal mirror." });
@@ -107,7 +118,29 @@ function lightRows(): SpecRow[] {
   ];
 }
 
+function telescopicDoorRows(v: Variant): SpecRow[] {
+  const premium = v.series === "Premium";
+  return [
+    { label: "Frame", value: "Extruded aluminium alloy profile, anodised or powder-coated finish." },
+    { label: "Panels", value: premium ? "8 mm tempered glass panels." : "6 mm tempered glass panels." },
+    { label: "Track", value: "Aluminium multi-channel top track and floor guide. Each panel runs in its own channel and the panels stack to one side." },
+    { label: "Rollers", value: premium ? "Ball-bearing rollers for quiet, smooth sliding." : "Nylon rollers." },
+    ...(premium ? [{ label: "Soft close", value: "Soft-close damper at the end of the travel." }] : []),
+    { label: "Hardware", value: premium
+      ? "Imported hardware, handles, screws and fittings."
+      : "Standard hardware, handles, screws and fittings." },
+  ];
+}
+
 export function specRows(v: Variant): SpecRow[] {
+  if (v.product === "Telescopic Sliding Door") return telescopicDoorRows(v);
+  if (v.id === "bed-premium-standard") {
+    return [
+      { label: "Bed frame", value: "Garjan plywood for the structural frame and base." },
+      { label: "Upholstery", value: "Imported upholstery fabric on the padded sections." },
+      { label: "Padding", value: "Foam padding beneath the upholstery fabric." },
+    ];
+  }
   if (CABINET_SCOPE[v.product]) return cabinetRows(v);
   if (v.product === "Ceiling") return ceilingRows(v);
   if (v.product === "Wall Panelling") return panellingRows(v);
@@ -117,6 +150,10 @@ export function specRows(v: Variant): SpecRow[] {
 }
 
 export function scopeLine(v: Variant): string {
+  if (v.id === "bed-premium-standard") return "Supply and assembly of an upholstered bed as per the approved design.";
+  if (v.product === "Telescopic Sliding Door") {
+    return "Supply of materials, making, fitting and fixing of the telescopic sliding door, as per the approved design.";
+  }
   const name = CABINET_SCOPE[v.product] ?? v.product.toLowerCase();
   if (CABINET_SCOPE[v.product]) {
     return `Supply of materials, making, fitting and fixing of the ${name}, as per the approved design.`;

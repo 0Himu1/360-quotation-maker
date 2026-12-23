@@ -114,5 +114,39 @@ for (const row of data) {
   catalog.push({ id, product, series, subSeries, materials, warrantyNote, rate, unit });
 }
 
+// Keep general cabinets in sync with full-height cabinets on every sheet refresh.
+for (const source of catalog.filter(v => v.product === "Full Height Cabinet")) {
+  const id = slug(`Cabinet-${source.series}-${source.subSeries}`);
+  if (!seen.has(id)) catalog.push({ ...source, id, product: "Cabinet" });
+}
+
+const displayId = "dinner-wagon-premium-illuminated-glass";
+if (!seen.has(displayId)) {
+  catalog.push({
+    id: displayId, product: "Dinner Wagon", series: "Premium", subSeries: "Illuminated Glass",
+    materials: "Body and shelves, 18mm Gorjon, HPL, glass doors, integrated lighting, H-Imported",
+    warrantyNote: "", rate: 3500, unit: "SQFT",
+  });
+}
+
+if (!seen.has("bed-premium-standard")) {
+  catalog.push({
+    id: "bed-premium-standard", product: "Bed", series: "Premium", subSeries: "Standard",
+    materials: "Garjan plywood, imported upholstery fabric, foam padding", warrantyNote: "", rate: 40000, unit: "NOS",
+  });
+}
+
+// Telescopic sliding door (owner, 2026-12-21): replaces the folding door. Rates are per sq ft.
+const telescopic = [
+  ["Standard", 1800, "Aluminium frame, 6mm tempered glass, aluminium track, nylon rollers, H-Standard"],
+  ["Premium", 2600, "Aluminium frame, 8mm tempered glass, aluminium track, ball-bearing rollers, soft-close, H-Imported"],
+];
+for (const [series, rate, materials] of telescopic) {
+  const id = slug(`Telescopic Sliding Door-${series}-Glass`);
+  if (!seen.has(id)) {
+    catalog.push({ id, product: "Telescopic Sliding Door", series, subSeries: "Glass", materials, warrantyNote: "", rate, unit: "SQFT" });
+  }
+}
+
 writeFileSync(output, JSON.stringify(catalog, null, 2) + "\n");
 console.log(`Wrote ${catalog.length} variants to ${output}`);
