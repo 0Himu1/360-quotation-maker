@@ -7,6 +7,7 @@ import AppNav from "@/components/AppNav";
 import { totals } from "@/lib/calc";
 import { bdt, longDate } from "@/lib/format";
 import { newId, nextQuoteNumber } from "@/lib/newQuote";
+import type { Quote } from "@/lib/types";
 import { useAppDispatch, useAppSelector } from "@/store";
 import { quotationActions } from "@/store/quotationsSlice";
 
@@ -29,6 +30,29 @@ export default function QuotationsPage() {
     }));
   }
 
+  /** Add quotations from a JSON file (an array of quotes). Existing quotations are never replaced. */
+  async function importFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const list: Quote[] = Array.isArray(data) ? data : [data];
+      if (!list.every(q => q && typeof q.clientName === "string" && Array.isArray(q.items))) throw new Error("bad shape");
+      const used = new Set(quotes.map(q => q.number));
+      const taken = [...quotes];
+      for (const q of list) {
+        const number = used.has(q.number) ? nextQuoteNumber(taken) : q.number;
+        const copy: Quote = { ...q, id: newId(), number, items: q.items.map(i => ({ ...i, id: newId() })) };
+        used.add(number);
+        taken.push(copy);
+        dispatch(quotationActions.createQuote(copy));
+      }
+    } catch {
+      window.alert("This file is not a valid quotation JSON.");
+    }
+  }
+
   function remove(id: string, label: string) {
     if (window.confirm(`Delete quotation ${label}? This cannot be undone.`)) dispatch(quotationActions.deleteQuote(id));
   }
@@ -42,6 +66,9 @@ export default function QuotationsPage() {
             <h1 className="text-2xl font-bold">Quotations</h1>
             <p className="text-sm text-slate-500">Saved in this browser. {quotes.length} in total.</p>
           </div>
+          <label className="btn cursor-pointer">Import JSON
+            <input type="file" accept="application/json,.json" className="hidden" onChange={importFile} />
+          </label>
           <label className="relative w-full max-w-sm">
             <Search size={16} className="absolute left-3 top-2.5 text-slate-400" />
             <input className="input pl-9" placeholder="Search client, phone or number" value={query} onChange={e => setQuery(e.target.value)} />
